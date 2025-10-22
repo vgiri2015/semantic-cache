@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Semantic Cache Demo</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; margin: 2rem; }
+    .row { display: flex; gap: 1rem; align-items: center; }
+    input, button, select { font-size: 1rem; padding: 0.5rem; }
+    textarea { width: 100%; height: 120px; font-size: 1rem; }
+    .results { margin-top: 1rem; white-space: pre-wrap; background: #f7f7f8; padding: 1rem; border-radius: 8px; border: 1px solid #e5e5e7; }
+    .badge { display: inline-block; padding: 0.25rem 0.5rem; border-radius: 6px; font-size: 0.85rem; }
+    .hit { background: #e6ffed; color: #056b36; border: 1px solid #bde5c8; }
+    .miss { background: #ffecec; color: #7a0a0a; border: 1px solid #f3c2c2; }
+    .examples { margin-top: 0.5rem; }
+    .examples button { margin-right: 0.5rem; }
+    .cache { margin-top: 1rem; }
+    code { background: #f4f4f6; padding: 0.2rem 0.4rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Semantic Caching Demo</h1>
+  <p>Demonstrates caching using OpenAI <code>text-embedding-3-small</code>. Similar prompts should hit the cache.</p>
+
+  <div class="examples">
+    <strong>Try these:</strong>
+    <button data-prompt="What is the weather like in New York today?">Weather NYC</button>
+    <button data-prompt="How's the weather in NYC right now?">Similar Weather</button>
+    <button data-prompt="Explain what semantic caching is in simple terms">Explain semantic caching</button>
+  </div>
+
+  <div style="margin-top:1rem;">
+    <label>Prompt</label>
+    <textarea id="prompt"></textarea>
+  </div>
+
+  <div class="row" style="margin-top:0.5rem;">
+    <label>Threshold</label>
+    <input id="threshold" type="number" min="0" max="1" step="0.01" value="0.90"/>
+    <label>topK</label>
+    <input id="topK" type="number" min="1" step="1" value="3"/>
+    <button id="send">Send</button>
+    <button id="clear">Clear Cache</button>
+  </div>
+
+  <div class="results" id="results"></div>
+  <div class="cache" id="cache"></div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
